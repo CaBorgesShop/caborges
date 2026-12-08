@@ -11,10 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CB Shop">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -31,13 +28,19 @@
 <body>
   <img src="logo.jpg" alt="CB Shop - Qualidade que transforma">
   <h1>Assistente CB Shop</h1>
-  <p>Tire suas dúvidas a qualquer hora.</p>
+  <p id="msg">Tire suas dúvidas a qualquer hora.</p>
   <a class="btn" id="go" href="https://painel-carina.streamlit.app/" rel="noopener">Abrir assistente</a>
-  <div class="tip">Dica: no iPhone, toque em Compartilhar e depois em "Adicionar à Tela de Início". No Android, menu ⋮ e "Adicionar à tela inicial". O atalho fica com o logo da CB Shop.</div>
+  <div class="tip">Dica: no iPhone, abra esta página no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início". No Android, menu ⋮ e "Adicionar à tela inicial". O atalho fica com o logo da CB Shop e abre direto o assistente. Se o assistente estiver "dormindo" (tela do Streamlit pedindo para acordar), toque no botão e espere cerca de 1 minuto.</div>
 <script>
-  // Aberto pelo atalho da tela inicial: vai direto para o assistente.
-  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  if (standalone) { location.replace(document.getElementById('go').href); }
+  // Atalho da tela inicial: o endereço salvo tem ?atalho=1 e vai direto para o assistente.
+  var app = document.getElementById('go').href;
+  var params = new URLSearchParams(location.search);
+  if (params.get('atalho') === '1') {
+    document.getElementById('msg').textContent = 'Abrindo o assistente...';
+    location.replace(app);
+  } else if (history.replaceState) {
+    history.replaceState(null, '', location.pathname + '?atalho=1');   // o atalho criado daqui já abre direto
+  }
 </script>
 </body>
 </html>

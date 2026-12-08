@@ -1,8 +1,8 @@
 {
   "name": "Assistente CB Shop",
   "short_name": "CB Shop",
-  "start_url": "./",
-  "display": "standalone",
+  "start_url": "./?atalho=1",
+  "display": "browser",
   "background_color": "#0B0B0B",
   "theme_color": "#0B0B0B",
   "icons": [
